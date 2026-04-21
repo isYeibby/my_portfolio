@@ -1,29 +1,63 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Section } from '../components/ui/Section';
+import { useLanguage } from '../context/LanguageContext';
+import { 
+  FaReact, FaVuejs, FaHtml5, FaCss3Alt, FaJava, FaNodeJs, FaPython, 
+  FaDocker, FaGitAlt, FaJira, FaFigma 
+} from 'react-icons/fa';
+import { 
+  SiKotlin, SiExpress, SiFastapi, SiPostgresql, SiMongodb, SiFirebase, SiGo 
+} from 'react-icons/si';
+import { Code2, Cpu } from 'lucide-react';
 
-const skillsData = [
-  {
-    category: "Herramientas",
-    items: ["Figma", "Docker", "Git", "Jira"],
-    color: "text-primary",
-    bgClass: "bg-primary"
-  },
-  {
-    category: "Stack",
-    items: ["React", "Vue", "HTML", "CSS", "Java", "Kotlin", "Node", "Express", "FastAPI", "Python", "Postgres", "MongoDB", "Firebase"],
-    color: "text-secondary",
-    bgClass: "bg-secondary"
-  },
-  {
-    category: "Aprendiendo",
-    items: ["Go", "Wails", "MCP"],
-    color: "text-accent",
-    bgClass: "bg-accent"
-  }
-];
+const iconMap = {
+  "Figma": <FaFigma />,
+  "Docker": <FaDocker />,
+  "Git": <FaGitAlt />,
+  "Jira": <FaJira />,
+  "React": <FaReact />,
+  "Vue": <FaVuejs />,
+  "HTML": <FaHtml5 />,
+  "CSS": <FaCss3Alt />,
+  "Java": <FaJava />,
+  "Kotlin": <SiKotlin />,
+  "Node": <FaNodeJs />,
+  "Express": <SiExpress />,
+  "FastAPI": <SiFastapi />,
+  "Python": <FaPython />,
+  "Postgres": <SiPostgresql />,
+  "MongoDB": <SiMongodb />,
+  "Firebase": <SiFirebase />,
+  "Go": <SiGo />,
+  "Wails": <Code2 />,
+  "MCP": <Cpu />
+};
 
 export function Skills() {
+  const { t } = useLanguage();
+
+  const skillsData = [
+    {
+      category: t('skills', 'categories').tools || "Herramientas",
+      items: ["Figma", "Docker", "Git", "Jira"],
+      color: "text-primary",
+      bgClass: "bg-primary"
+    },
+    {
+      category: t('skills', 'categories').stack || "Stack",
+      items: ["React", "Vue", "HTML", "CSS", "Java", "Kotlin", "Node", "Express", "FastAPI", "Python", "Postgres", "MongoDB", "Firebase"],
+      color: "text-secondary",
+      bgClass: "bg-secondary"
+    },
+    {
+      category: t('skills', 'categories').learning || "Aprendiendo",
+      items: ["Go", "Wails", "MCP"],
+      color: "text-accent",
+      bgClass: "bg-accent"
+    }
+  ];
+
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
@@ -44,7 +78,7 @@ export function Skills() {
           <span className="w-8 h-px bg-primary inline-block"></span> 02 // Skills
         </h3>
         <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground">
-          Arsenal Tecnológico
+          {t('skills', 'title')}
         </h2>
       </div>
 
@@ -70,8 +104,9 @@ export function Skills() {
                   key={i}
                   variants={itemVariants}
                   whileHover={{ scale: 1.05, y: -2 }}
-                  className="px-4 py-2 rounded-xl bg-card border border-muted/50 font-sans text-sm text-foreground hover:border-white/30 transition-colors shadow-sm"
+                  className="px-4 py-2 flex items-center gap-2 rounded-xl bg-card border border-muted/50 font-sans text-sm text-foreground hover:border-white/30 transition-colors shadow-sm"
                 >
+                  <span className="text-lg">{iconMap[skill]}</span>
                   {skill}
                 </motion.span>
               ))}

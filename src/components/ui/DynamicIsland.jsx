@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Moon, Sun, Home, User, Code, FolderGit2 } from 'lucide-react';
+import { Moon, Sun, Home, User, Code, FolderGit2, Languages } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function DynamicIsland({ toggleTheme, isDark }) {
   const [expanded, setExpanded] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { language, toggleLanguage } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,10 +18,10 @@ export function DynamicIsland({ toggleTheme, isDark }) {
   }, []);
 
   const navItems = [
-    { id: 'hero', icon: Home, label: 'Inicio' },
-    { id: 'about', icon: User, label: 'Sobre mí' },
+    { id: 'hero', icon: Home, label: language === 'es' ? 'Inicio' : 'Home' },
+    { id: 'about', icon: User, label: language === 'es' ? 'Sobre mí' : 'About me' },
     { id: 'skills', icon: Code, label: 'Skills' },
-    { id: 'projects', icon: FolderGit2, label: 'Proyectos' },
+    { id: 'projects', icon: FolderGit2, label: language === 'es' ? 'Proyectos' : 'Projects' },
   ];
 
   const scrollTo = (id) => {
@@ -36,7 +38,7 @@ export function DynamicIsland({ toggleTheme, isDark }) {
         layout
         initial={{ borderRadius: 32 }}
         animate={{
-          width: expanded ? 320 : (scrolled ? 120 : 200),
+          width: expanded ? 320 : (scrolled ? 160 : 240),
           height: expanded ? 220 : 50,
           borderRadius: expanded ? 24 : 32,
         }}
@@ -53,15 +55,26 @@ export function DynamicIsland({ toggleTheme, isDark }) {
               {expanded ? 'Menú' : (scrolled ? 'YB' : 'Yhosmar B.')}
             </span>
           </div>
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleTheme();
-            }}
-            className="p-1.5 rounded-full hover:bg-white/10 transition-colors"
-          >
-            {isDark ? <Sun size={14} /> : <Moon size={14} />}
-          </button>
+          <div className="flex items-center gap-1">
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleLanguage();
+              }}
+              className="p-1.5 rounded-full hover:bg-white/10 transition-colors font-retro text-[10px] uppercase font-bold tracking-widest flex items-center gap-1"
+            >
+              <Languages size={14} /> {language}
+            </button>
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleTheme();
+              }}
+              className="p-1.5 rounded-full hover:bg-white/10 transition-colors"
+            >
+              {isDark ? <Sun size={14} /> : <Moon size={14} />}
+            </button>
+          </div>
         </div>
 
         <AnimatePresence>

@@ -4,106 +4,49 @@
 
 @layer base {
   :root {
-    --background: 40 20% 98%; /* #fcfbf9 Minimal beige */
-    --foreground: 250 30% 6%; /* #0d0b14 */
-    
-    --primary: 226 100% 58%; /* #2b5cff Electric Blue */
-    --primary-foreground: 0 0% 100%;
-    
-    --secondary: 351 100% 58%; /* #ff2a4b Crimson Red */
-    --secondary-foreground: 0 0% 100%;
-    
-    --accent: 258 100% 59%; /* #6a2cff Deep Purple */
+    --background: 0 0% 98%;        /* #FAFAFA alabaster */
+    --surface: 0 0% 100%;          /* #FFFFFF clean card */
+    --foreground: 240 6% 9%;       /* #161618 charcoal ink */
+    --muted: 240 5% 94%;           /* #EFEFF1 subtle surface */
+    --muted-foreground: 240 4% 40%;/* #62626A readable slate */
+    --border: 240 6% 88%;          /* #DFDFE3 hairline */
+    --accent: 221 83% 48%;         /* #1D5FD6 restrained cobalt */
     --accent-foreground: 0 0% 100%;
-    
-    --muted: 240 5% 84%;
-    --muted-foreground: 240 5% 36%;
-    
-    --card: 0 0% 100%;
-    --card-foreground: 250 30% 6%;
-    
-    --radius: 1.5rem; /* M3 rounded borders */
   }
 
   .dark {
-    --background: 250 43% 3%; /* #05040a almost black deep purple/blue */
-    --foreground: 40 20% 98%; /* #fcfbf9 */
-    
-    --primary: 193 100% 50%; /* #00d2ff Neon Electric Blue */
-    --primary-foreground: 0 0% 100%;
-    
-    --secondary: 351 100% 58%; /* #ff2a4b Crimson Red */
-    --secondary-foreground: 0 0% 100%;
-    
-    --accent: 274 100% 65%; /* #b14cff Bright Deep Purple */
-    --accent-foreground: 0 0% 100%;
-    
-    --muted: 250 30% 15%;
-    --muted-foreground: 240 5% 65%;
-    
-    --card: 250 30% 6%; /* Slightly lighter than background */
-    --card-foreground: 40 20% 98%;
+    --background: 240 6% 4%;       /* #0A0A0B deep obsidian */
+    --surface: 240 5% 7%;          /* #111113 elevated panel */
+    --foreground: 240 5% 96%;      /* #F4F4F5 crisp off-white */
+    --muted: 240 4% 13%;           /* #202024 subtle chip bg */
+    --muted-foreground: 240 5% 65%;/* #A1A1AA zinc muted */
+    --border: 240 4% 16%;          /* #27272A clean hairline */
+    --accent: 213 94% 68%;         /* #60A5FA clean steel-blue */
+    --accent-foreground: 240 6% 6%;
   }
-}
 
-@layer base {
-  * {
-    @apply border-muted;
+  html {
+    scroll-behavior: smooth;
   }
+
   body {
-    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-foreground selection:text-background;
   }
-  
-  /* Selection styling */
-  ::selection {
-    @apply bg-primary/30 text-primary-foreground;
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 }
 
-@layer utilities {
-  .glass {
-    @apply bg-card/40 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)];
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  
-  .glass-dark {
-    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-
-  .scanlines {
-    position: relative;
-  }
-  
-  .scanlines::before {
-    content: " ";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-    z-index: 50;
-    background-size: 100% 2px, 3px 100%;
-    pointer-events: none;
-    opacity: 0.3;
-  }
-
-  .noise-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  }
-}
-
-/* Base transitions */
-* {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 300ms;
 }

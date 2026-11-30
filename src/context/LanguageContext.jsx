@@ -1,35 +1,27 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { useState, useEffect } from 'react';
 import { translations } from '../i18n/translations';
-
-const LanguageContext = createContext();
+import { LanguageContext } from './useLanguage';
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState('es'); // Default to Spanish
+  const [language, setLanguage] = useState('es');
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const toggleLanguage = () => {
-    setLanguage(prev => (prev === 'es' ? 'en' : 'es'));
+    setLanguage((prev) => (prev === 'es' ? 'en' : 'es'));
   };
 
+  const content = translations[language];
+
   const t = (section, key) => {
-    try {
-      return translations[language][section][key] || key;
-    } catch (e) {
-      console.warn(`Translation missing for ${section}.${key} in ${language}`);
-      return key;
-    }
+    return content?.[section]?.[key] ?? key;
   };
 
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, t }}>
+    <LanguageContext.Provider value={{ language, toggleLanguage, content, t }}>
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return context;
 }

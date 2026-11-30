@@ -1,55 +1,58 @@
 import React, { useState, useEffect } from 'react';
-import { DynamicIsland } from './components/ui/DynamicIsland';
+import { Navbar } from './components/ui/Navbar';
 import { Hero } from './sections/Hero';
-import { About } from './sections/About';
-import { Skills } from './sections/Skills';
+import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { Skills } from './sections/Skills';
+import { Contact } from './sections/Contact';
+import { LanguageProvider } from './context/LanguageContext';
+import { useLanguage } from './context/useLanguage';
 
 function AppContent() {
   const [isDark, setIsDark] = useState(true);
-  const { t } = useLanguage();
+  const { content } = useLanguage();
 
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', isDark);
   }, [isDark]);
 
-  const toggleTheme = () => setIsDark(!isDark);
+  const toggleTheme = () => setIsDark((prev) => !prev);
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground transition-colors duration-300">
-      {/* Global Noise Overlay */}
-      <div className="noise-overlay" />
-      
-      <DynamicIsland toggleTheme={toggleTheme} isDark={isDark} />
-      
-      <main className="relative z-10 flex flex-col">
+    <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
+      >
+        {content.nav.skipToContent}
+      </a>
+
+      <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+
+      <main id="main-content">
         <Hero />
-        <About />
-        <Skills />
+        <Experience />
         <Projects />
+        <Skills />
+        <Contact />
       </main>
 
-      {/* Footer */}
-      <footer className="py-8 text-center text-muted-foreground font-sans border-t border-muted/20 mt-20 relative z-10">
-        <p className="text-sm font-retro tracking-widest uppercase">
-          &copy; {new Date().getFullYear()} {t('footer', 'copyright')}
-        </p>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 px-6 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center">
+          <p>
+            &copy; {new Date().getFullYear()} {content.footer.rights}
+          </p>
+          <p className="font-mono">{content.footer.note}</p>
+        </div>
       </footer>
     </div>
   );
 }
 
-function App() {
+export default function App() {
   return (
     <LanguageProvider>
       <AppContent />
     </LanguageProvider>
   );
 }
-
-export default App;

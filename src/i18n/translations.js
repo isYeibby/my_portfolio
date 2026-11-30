@@ -1,74 +1,518 @@
 export const translations = {
   es: {
+    nav: {
+      skipToContent: 'Saltar al contenido',
+      about: 'Perfil',
+      experience: 'Experiencia',
+      projects: 'Proyectos',
+      skills: 'Stack',
+      contact: 'Contacto',
+      toggleMenu: 'Abrir o cerrar menú de navegación',
+      toggleTheme: 'Cambiar tema claro u oscuro',
+      toggleLang: 'Cambiar idioma a inglés',
+    },
     hero: {
-      systemReady: "SYSTEM // READY",
-      subtitle: "Especialista en Frontend & UI/UX. Fusionando el diseño estético con arquitecturas funcionales de alto rendimiento."
+      status: 'Disponible para prácticas y proyectos',
+      role: 'SysAdmin Linux · Infraestructura & Cloud · Desarrollo de Software',
+      headline: 'Yhosmar Beltrán',
+      summary:
+        'Estudiante de Licenciatura en Informática en la Universidad de la Sierra Sur (UNSIS). Diseño, administro y aseguro entornos Linux, infraestructura en contenedores y despliegues en la nube, con una base sólida en desarrollo web y automatización.',
+      location: 'Oaxaca, México',
+      ctaProjects: 'Ver proyectos',
+      ctaContact: 'Contactar',
+      portraitAlt: 'Retrato de Yhosmar Beltrán',
+      metaRoleLabel: 'Enfoque',
+      metaRoleValue: 'SysAdmin · Cloud · SecOps',
+      metaBaseLabel: 'Ubicación',
+      metaBaseValue: 'Oaxaca, MX',
     },
-    about: {
-      title: "Acerca de Mí",
-      description: "Estudiante de Lic. Informática en la Universidad de la Sierra Sur, apasionado por el diseño además de realizar aplicaciones estéticas y funcionales.",
-      internship: "Estancia Profesional",
-      university: "Universidad de la Sierra Sur",
-      date: "Julio - Agosto 2025",
-      internshipDesc: "Desarrollo de interfaces y estructuración de datos para el proyecto DATA-UNSIS, integrando soluciones funcionales con una experiencia de usuario óptima."
-    },
-    skills: {
-      title: "Tecnologías",
-      categories: {
-        tools: "Herramientas",
-        stack: "Stack",
-        learning: "Aprendiendo"
-      }
+    experience: {
+      index: '01',
+      title: 'Experiencia y Formación',
+      subtitle:
+        'Estancias profesionales en entornos reales, investigación en ciberseguridad y formación universitaria.',
+      items: [
+        {
+          period: 'Jul — Ago 2026',
+          role: 'Estancia Profesional II · Desarrollo y Despliegue en Producción',
+          org: 'ICAPET Unidad 189 — Miahuatlán, Oaxaca',
+          badge: 'Producción',
+          summary:
+            'Desarrollo y puesta en producción de un chatbot 24/7 vía WhatsApp para automatizar inscripciones y recepción de expedientes (INE, CURP y comprobantes) bajo arquitectura Cloud-to-Local sincronizada a equipos Windows de oficina.',
+          highlights: [
+            'Implementación con Node.js, BuilderBot (Baileys) y máquina de estados para inscripciones individuales y grupales.',
+            'Integración y publicación en producción de Google Drive API (OAuth 2.0) para garantizar persistencia continua de tokens.',
+            'Documentación técnica completa de despliegue, resolución de incidencias y operación.',
+          ],
+        },
+        {
+          period: 'Jul — Ago 2025',
+          role: 'Estancia Interna · Desarrollador Frontend',
+          org: 'Universidad de la Sierra Sur (UNSIS) — Proyecto DATA-UNSIS',
+          badge: 'Estancia',
+          summary:
+            'Construcción de módulos frontend dinámicos para la plataforma institucional DATA-UNSIS, enfocados en control de acceso seguro y consumo estructurado de servicios.',
+          highlights: [
+            'Desarrollo de componentes interactivos con Vue.js y buenas prácticas de usabilidad.',
+            'Implementación de flujos de autenticación e inicio de sesión para control de usuarios.',
+            'Integración con APIs RESTful externas para consulta y envío de datos.',
+          ],
+        },
+        {
+          period: 'En curso',
+          role: 'Licenciatura en Informática · Anteproyecto de Tesis en Ciberseguridad',
+          org: 'Universidad de la Sierra Sur (UNSIS)',
+          badge: 'Formación',
+          summary:
+            'Plan de bastionado para la infraestructura de red universitaria: inventario de activos, diagnóstico no intrusivo, evaluación contra perfiles CIS Controls con Wazuh y validación en laboratorio piloto.',
+          highlights: [
+            'Diseño de entorno piloto con máquinas virtuales, GNS3/EVE-NG y soluciones open source (VyOS / OPNsense).',
+            'Enfoque práctico en administración de servidores Linux, redes, seguridad defensiva y arquitectura de software.',
+          ],
+        },
+      ],
     },
     projects: {
-      title: "Proyectos",
-      inProgress: "En Progreso",
-      liveDemo: "Live Demo",
-      code: "Code",
-      dataUnsisDesc: "Sistema y plataforma de gestión de datos.",
-      andromedaDesc: "Una interfaz de sistema operativo futurista basada en la web. Diseño editorial, minimalista y estético inspirado en interfaces sci-fi.",
-      puntoVentaDesc: "Sistema de punto de venta.",
-      steamtoolDesc: "Aplicación para ver métricas de Steam y estadísticas detalladas de tu perfil.",
-      spyciAppDesc: "App móvil desarrollada en Kotlin y Android Studio para un recetario y planificación de menú alimenticio semanal, mensual y anual."
+      index: '02',
+      title: 'Proyectos Seleccionados',
+      subtitle:
+        'Selección de arquitecturas cloud, automatización en producción, laboratorios de sistemas y aplicaciones web y móviles.',
+      filters: [
+        { id: 'all', label: 'Todos' },
+        { id: 'infra', label: 'Cloud & Infra' },
+        { id: 'fullstack', label: 'Full-Stack' },
+        { id: 'mobile', label: 'Móvil & UI' },
+      ],
+      codeLabel: 'Repositorio',
+      demoLabel: 'Ver demo',
+      emptyState: 'No hay proyectos en esta categoría por ahora.',
+      items: [
+        {
+          id: 'gaceta-aws',
+          title: 'Gaceta Universitaria Serverless',
+          category: 'infra',
+          categoryLabel: 'Cloud & CI/CD',
+          year: '2026',
+          status: 'AWS',
+          description:
+            'Plataforma universitaria desplegada en AWS con 7 funciones Lambda (autenticación Cognito, CRUD de noticias, URLs prefirmadas y suscripciones), hosting estático en S3 y pipelines CI/CD mediante AWS CodeBuild.',
+          stack: ['AWS Lambda', 'Amazon S3', 'Cognito', 'CodeBuild', 'JavaScript'],
+          repoUrl: 'https://github.com/isYeibby/gaceta-universitaria',
+        },
+        {
+          id: 'icapet-bot',
+          title: 'Chatbot de Inscripciones ICAPET',
+          category: 'infra',
+          categoryLabel: 'Automatización',
+          year: '2026',
+          status: 'Producción',
+          description:
+            'Asistente virtual 24/7 en WhatsApp desplegado para ICAPET Unidad 189. Recolecta documentos paso a paso, responde preguntas frecuentes y organiza expedientes automáticamente en Google Drive sincronizados localmente.',
+          stack: ['Node.js', 'BuilderBot', 'Baileys', 'Google Drive API', 'OAuth 2.0'],
+        },
+        {
+          id: 'linux-sec-labs',
+          title: 'Infraestructura Linux, Redes & Ciberseguridad',
+          category: 'infra',
+          categoryLabel: 'SysAdmin & SecOps',
+          year: '2026',
+          status: 'Labs',
+          description:
+            'Conjunto de laboratorios y despliegues documentados: firewall pfSense sobre KVM/QEMU, automatización de arreglos RAID (mdadm) en Bash, políticas GPO en Windows Server, GLPI contenedorizado con MariaDB y servicios Linux (Nextcloud, Samba, Postfix/Dovecot, Iptables, DNS).',
+          stack: ['Linux', 'pfSense', 'Docker / Podman', 'KVM / QEMU', 'RAID mdadm', 'GLPI'],
+        },
+        {
+          id: 'andromeda',
+          title: 'ANDRÓMEDA//OS',
+          category: 'fullstack',
+          categoryLabel: 'Full-Stack',
+          year: '2026',
+          status: 'Showcase',
+          description:
+            'Plataforma web de visualización de métricas musicales desarrollada para showcase universitario, integrando frontend en React, servidor Express, consumo de la API de Spotify y despliegue con Docker Compose.',
+          stack: ['React', 'Express', 'Spotify API', 'Docker Compose'],
+          repoUrl: 'https://github.com/isYeibby/Andromeda',
+        },
+        {
+          id: 'steam-viewer',
+          title: 'Steam Library Viewer',
+          category: 'fullstack',
+          categoryLabel: 'Full-Stack',
+          year: '2026',
+          status: 'Web App',
+          description:
+            'Aplicación web con diseño Material Design 3 para explorar, analizar y exportar bibliotecas públicas de Steam mediante backend desacoplado en FastAPI y consumo de Steam API.',
+          stack: ['Python', 'FastAPI', 'JavaScript', 'Steam API'],
+          repoUrl: 'https://github.com/isYeibby/steam_tool',
+        },
+        {
+          id: 'ceres-spicy',
+          title: 'Ceres & SpicyApp',
+          category: 'mobile',
+          categoryLabel: 'Móvil & Arquitectura',
+          year: '2025 — 2026',
+          status: 'Móvil',
+          description:
+            'Aplicación móvil nativa en Kotlin para gestión de recetario y planificación alimentaria, evolucionada en documentación bilingüe hacia una arquitectura multiplataforma con React Native (Expo), TypeScript y Supabase.',
+          stack: ['Kotlin', 'Android', 'React Native', 'Supabase', 'TypeScript'],
+          repoUrl: 'https://github.com/isYeibby/SpicyApp',
+        },
+        {
+          id: 'miahuafix',
+          title: 'MiahuaFix',
+          category: 'mobile',
+          categoryLabel: 'Diseño UI/UX',
+          year: '2026',
+          status: 'UI/UX',
+          description:
+            'Diseño de interfaces y prototipos interactivos de alta fidelidad en Figma para reportes ciudadanos de infraestructura urbana, iterados mediante pruebas de usabilidad con usuarios reales.',
+          stack: ['Figma', 'UI/UX', 'Prototipado', 'User Testing'],
+        },
+        {
+          id: 'pokegames',
+          title: 'PokeGames',
+          category: 'fullstack',
+          categoryLabel: 'Frontend',
+          year: '2025',
+          status: 'Personal',
+          description:
+            'Catálogo visual desarrollado en Vue 3 y Vite para consultar de forma gráfica las entregas principales de Pokémon clasificadas por consola de Nintendo.',
+          stack: ['Vue 3', 'Vite', 'JavaScript', 'CSS'],
+          repoUrl: 'https://github.com/isYeibby/PokeGames',
+        },
+      ],
+    },
+    skills: {
+      index: '03',
+      title: 'Stack Técnico',
+      subtitle:
+        'Herramientas y tecnologías con las que construyo, despliego y administro sistemas.',
+      groups: [
+        {
+          title: 'Infraestructura & Seguridad',
+          items: [
+            'Linux (Ubuntu Server, Fedora)',
+            'pfSense & Iptables',
+            'Wazuh & CIS Controls',
+            'KVM / QEMU',
+            'RAID (mdadm)',
+            'Windows Server (GPO)',
+            'GLPI (ITSM)',
+            'Nextcloud · Samba · Postfix · DNS',
+          ],
+        },
+        {
+          title: 'Cloud & DevOps',
+          items: [
+            'AWS Lambda',
+            'Amazon S3 & Cognito',
+            'AWS CodeBuild (CI/CD)',
+            'Docker & Docker Compose',
+            'Podman',
+            'Kubernetes',
+            'Nginx & Apache',
+            'Bash Scripting & Git',
+          ],
+        },
+        {
+          title: 'Desarrollo de Software',
+          items: [
+            'JavaScript & TypeScript',
+            'Python (FastAPI)',
+            'Node.js (Express)',
+            'React (Vite) & Tailwind CSS',
+            'Vue.js',
+            'Java & Kotlin',
+            'Go',
+            'APIs RESTful & OAuth 2.0',
+          ],
+        },
+        {
+          title: 'Datos & Metodologías',
+          items: [
+            'PostgreSQL & SQL',
+            'MongoDB & Documentales',
+            'Supabase & Firebase',
+            'Oracle DB & CockroachDB',
+            'Figma (UI/UX)',
+            'Scrum & Jira',
+            'LaTeX (Doc. Técnica)',
+            'Inglés Técnico',
+          ],
+        },
+      ],
+    },
+    contact: {
+      index: '04',
+      title: 'Contacto',
+      heading: '¿Trabajamos juntos?',
+      description:
+        'Abierto a oportunidades en SysAdmin, Infraestructura Linux, Cloud, DevOps, Ciberseguridad o Desarrollo de Software. Escríbeme directamente o revisa mis repositorios.',
+      emailCta: 'Enviar correo',
+      copyEmail: 'Copiar correo',
+      copied: 'Copiado',
     },
     footer: {
-      copyright: "Yhosmar Beltrán"
-    }
+      rights: 'Yhosmar Beltrán Martínez Hernández',
+      note: 'Construido con React, Vite y Tailwind CSS.',
+    },
   },
   en: {
+    nav: {
+      skipToContent: 'Skip to content',
+      about: 'Profile',
+      experience: 'Experience',
+      projects: 'Projects',
+      skills: 'Stack',
+      contact: 'Contact',
+      toggleMenu: 'Toggle navigation menu',
+      toggleTheme: 'Switch light or dark theme',
+      toggleLang: 'Switch language to Spanish',
+    },
     hero: {
-      systemReady: "SYSTEM // READY",
-      subtitle: "Frontend & UI/UX Specialist. Fusing aesthetic design with high-performance functional architectures."
+      status: 'Open to internships & collaborations',
+      role: 'Linux SysAdmin · Infrastructure & Cloud · Software Development',
+      headline: 'Yhosmar Beltrán',
+      summary:
+        'Computer Science undergraduate at Universidad de la Sierra Sur (UNSIS). I design, administer, and harden Linux systems, containerized infrastructure, and cloud deployments, backed by full-stack software development.',
+      location: 'Oaxaca, Mexico',
+      ctaProjects: 'View projects',
+      ctaContact: 'Get in touch',
+      portraitAlt: 'Portrait of Yhosmar Beltrán',
+      metaRoleLabel: 'Focus',
+      metaRoleValue: 'SysAdmin · Cloud · SecOps',
+      metaBaseLabel: 'Location',
+      metaBaseValue: 'Oaxaca, MX',
     },
-    about: {
-      title: "About Me",
-      description: "Computer Science student at Universidad de la Sierra Sur, passionate about design and creating aesthetic and functional applications.",
-      internship: "Professional Internship",
-      university: "Universidad de la Sierra Sur",
-      date: "July - August 2025",
-      internshipDesc: "Interface development and data structuring for the DATA-UNSIS project, integrating functional solutions with an optimal user experience."
-    },
-    skills: {
-      title: "Technologies",
-      categories: {
-        tools: "Tools",
-        stack: "Stack",
-        learning: "Learning"
-      }
+    experience: {
+      index: '01',
+      title: 'Experience & Education',
+      subtitle:
+        'Production internships, cybersecurity research, and university background.',
+      items: [
+        {
+          period: 'Jul — Aug 2026',
+          role: 'Professional Internship II · Production Development & Deployment',
+          org: 'ICAPET Unit 189 — Miahuatlán, Oaxaca',
+          badge: 'Production',
+          summary:
+            'Built and deployed a 24/7 WhatsApp enrollment chatbot into production to automate document collection (ID, CURP, payment receipts) using a Cloud-to-Local architecture synced to office Windows workstations.',
+          highlights: [
+            'Engineered with Node.js, BuilderBot (Baileys), and a state machine supporting individual and group enrollments.',
+            'Configured and published Google Drive API (OAuth 2.0) in production for uninterrupted token persistence.',
+            'Authored full deployment, troubleshooting, and operational handover documentation.',
+          ],
+        },
+        {
+          period: 'Jul — Aug 2025',
+          role: 'Internal Internship · Frontend Developer',
+          org: 'Universidad de la Sierra Sur (UNSIS) — DATA-UNSIS Project',
+          badge: 'Internship',
+          summary:
+            'Built dynamic frontend modules for the institutional DATA-UNSIS platform focused on secure access control and structured API integration.',
+          highlights: [
+            'Developed reusable interactive interfaces with Vue.js.',
+            'Implemented authentication and login flows for user access management.',
+            'Integrated frontend modules with external RESTful APIs.',
+          ],
+        },
+        {
+          period: 'Ongoing',
+          role: 'B.S. in Computer Science · Cybersecurity Thesis Proposal',
+          org: 'Universidad de la Sierra Sur (UNSIS)',
+          badge: 'Education',
+          summary:
+            'Network infrastructure hardening plan for UNSIS: asset inventory, non-intrusive assessment, CIS Controls auditing with Wazuh, and before/after validation in a replicated pilot lab.',
+          highlights: [
+            'Pilot lab architecture using virtual machines, GNS3/EVE-NG, and open-source routing/firewalls (VyOS / OPNsense).',
+            'Hands-on focus across Linux server administration, networking, defensive security, and software engineering.',
+          ],
+        },
+      ],
     },
     projects: {
-      title: "Projects",
-      inProgress: "In Progress",
-      liveDemo: "Live Demo",
-      code: "Code",
-      dataUnsisDesc: "Data management system and platform.",
-      andromedaDesc: "A web-based futuristic operating system interface. Editorial, minimalist, and aesthetic design inspired by sci-fi interfaces.",
-      puntoVentaDesc: "Point of sale system.",
-      steamtoolDesc: "Application to view Steam metrics and detailed statistics of your profile.",
-      spyciAppDesc: "Mobile app developed in Kotlin and Android Studio for recipe management and weekly, monthly, and yearly meal planning."
+      index: '02',
+      title: 'Selected Projects',
+      subtitle:
+        'Cloud architectures, production automation, systems & security labs, and web/mobile applications.',
+      filters: [
+        { id: 'all', label: 'All' },
+        { id: 'infra', label: 'Cloud & Infra' },
+        { id: 'fullstack', label: 'Full-Stack' },
+        { id: 'mobile', label: 'Mobile & UI' },
+      ],
+      codeLabel: 'Repository',
+      demoLabel: 'Live demo',
+      emptyState: 'No projects in this category yet.',
+      items: [
+        {
+          id: 'gaceta-aws',
+          title: 'Gaceta Universitaria Serverless',
+          category: 'infra',
+          categoryLabel: 'Cloud & CI/CD',
+          year: '2026',
+          status: 'AWS',
+          description:
+            'University publishing platform built on AWS with 7 Lambda functions (Cognito auth, news CRUD, pre-signed URLs, subscriptions), S3 static hosting, and automated CI/CD pipelines via AWS CodeBuild.',
+          stack: ['AWS Lambda', 'Amazon S3', 'Cognito', 'CodeBuild', 'JavaScript'],
+          repoUrl: 'https://github.com/isYeibby/gaceta-universitaria',
+        },
+        {
+          id: 'icapet-bot',
+          title: 'ICAPET Enrollment WhatsApp Bot',
+          category: 'infra',
+          categoryLabel: 'Automation',
+          year: '2026',
+          status: 'Production',
+          description:
+            '24/7 WhatsApp assistant deployed for ICAPET Unit 189. Guides applicants step-by-step, answers FAQs, and organizes enrollment folders automatically in Google Drive with local sync.',
+          stack: ['Node.js', 'BuilderBot', 'Baileys', 'Google Drive API', 'OAuth 2.0'],
+        },
+        {
+          id: 'linux-sec-labs',
+          title: 'Linux, Networking & Security Labs',
+          category: 'infra',
+          categoryLabel: 'SysAdmin & SecOps',
+          year: '2026',
+          status: 'Labs',
+          description:
+            'Documented infrastructure and security deployments: pfSense firewall on KVM/QEMU, Bash-automated Linux RAID (mdadm), Windows Server GPOs, containerized GLPI + MariaDB, and core Linux services (Nextcloud, Samba, Postfix/Dovecot, Iptables, DNS).',
+          stack: ['Linux', 'pfSense', 'Docker / Podman', 'KVM / QEMU', 'RAID mdadm', 'GLPI'],
+        },
+        {
+          id: 'andromeda',
+          title: 'ANDRÓMEDA//OS',
+          category: 'fullstack',
+          categoryLabel: 'Full-Stack',
+          year: '2026',
+          status: 'Showcase',
+          description:
+            'Music metrics visualization platform built for a university showcase, combining a React frontend, Express backend, Spotify API integration, and Docker Compose orchestration.',
+          stack: ['React', 'Express', 'Spotify API', 'Docker Compose'],
+          repoUrl: 'https://github.com/isYeibby/Andromeda',
+        },
+        {
+          id: 'steam-viewer',
+          title: 'Steam Library Viewer',
+          category: 'fullstack',
+          categoryLabel: 'Full-Stack',
+          year: '2026',
+          status: 'Web App',
+          description:
+            'Material Design 3 web application to inspect and export public Steam game libraries, powered by a decoupled Python FastAPI backend and the Steam Web API.',
+          stack: ['Python', 'FastAPI', 'JavaScript', 'Steam API'],
+          repoUrl: 'https://github.com/isYeibby/steam_tool',
+        },
+        {
+          id: 'ceres-spicy',
+          title: 'Ceres & SpicyApp',
+          category: 'mobile',
+          categoryLabel: 'Mobile & Architecture',
+          year: '2025 — 2026',
+          status: 'Mobile',
+          description:
+            'Native Kotlin Android app for recipe and meal planning, evolved through bilingual technical specifications toward a cross-platform architecture with React Native (Expo), TypeScript, and Supabase.',
+          stack: ['Kotlin', 'Android', 'React Native', 'Supabase', 'TypeScript'],
+          repoUrl: 'https://github.com/isYeibby/SpicyApp',
+        },
+        {
+          id: 'miahuafix',
+          title: 'MiahuaFix',
+          category: 'mobile',
+          categoryLabel: 'UI/UX Design',
+          year: '2026',
+          status: 'UI/UX',
+          description:
+            'High-fidelity Figma interfaces and interactive prototypes for civic urban-infrastructure issue reporting, validated through usability sessions with real users.',
+          stack: ['Figma', 'UI/UX', 'Prototyping', 'User Testing'],
+        },
+        {
+          id: 'pokegames',
+          title: 'PokeGames',
+          category: 'fullstack',
+          categoryLabel: 'Frontend',
+          year: '2025',
+          status: 'Personal',
+          description:
+            'Visual catalog built with Vue 3 and Vite to explore mainline Pokémon releases grouped by Nintendo console.',
+          stack: ['Vue 3', 'Vite', 'JavaScript', 'CSS'],
+          repoUrl: 'https://github.com/isYeibby/PokeGames',
+        },
+      ],
+    },
+    skills: {
+      index: '03',
+      title: 'Technical Stack',
+      subtitle:
+        'Tools and technologies I use to build, deploy, and operate reliable systems.',
+      groups: [
+        {
+          title: 'Infrastructure & Security',
+          items: [
+            'Linux (Ubuntu Server, Fedora)',
+            'pfSense & Iptables',
+            'Wazuh & CIS Controls',
+            'KVM / QEMU',
+            'RAID (mdadm)',
+            'Windows Server (GPO)',
+            'GLPI (ITSM)',
+            'Nextcloud · Samba · Postfix · DNS',
+          ],
+        },
+        {
+          title: 'Cloud & DevOps',
+          items: [
+            'AWS Lambda',
+            'Amazon S3 & Cognito',
+            'AWS CodeBuild (CI/CD)',
+            'Docker & Docker Compose',
+            'Podman',
+            'Kubernetes',
+            'Nginx & Apache',
+            'Bash Scripting & Git',
+          ],
+        },
+        {
+          title: 'Software Engineering',
+          items: [
+            'JavaScript & TypeScript',
+            'Python (FastAPI)',
+            'Node.js (Express)',
+            'React (Vite) & Tailwind CSS',
+            'Vue.js',
+            'Java & Kotlin',
+            'Go',
+            'RESTful APIs & OAuth 2.0',
+          ],
+        },
+        {
+          title: 'Data & Practices',
+          items: [
+            'PostgreSQL & SQL',
+            'MongoDB & NoSQL',
+            'Supabase & Firebase',
+            'Oracle DB & CockroachDB',
+            'Figma (UI/UX)',
+            'Scrum & Jira',
+            'LaTeX (Technical Docs)',
+            'Technical English',
+          ],
+        },
+      ],
+    },
+    contact: {
+      index: '04',
+      title: 'Contact',
+      heading: 'Let’s work together',
+      description:
+        'Open to opportunities in Linux SysAdmin, Infrastructure, Cloud, DevOps, Cybersecurity, or Software Development. Reach out directly or explore my repositories.',
+      emailCta: 'Send email',
+      copyEmail: 'Copy email',
+      copied: 'Copied',
     },
     footer: {
-      copyright: "Yhosmar Beltrán"
-    }
-  }
+      rights: 'Yhosmar Beltrán Martínez Hernández',
+      note: 'Built with React, Vite & Tailwind CSS.',
+    },
+  },
 };

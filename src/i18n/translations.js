@@ -89,14 +89,14 @@ export const translations = {
       items: [
         {
           id: 'gaceta-aws',
-          title: 'Gaceta Universitaria Serverless',
+          title: 'Gaceta Universitaria (AWS)',
           category: 'infra',
-          categoryLabel: 'Cloud & CI/CD',
+          categoryLabel: 'Aprendizaje Cloud',
           year: '2026',
-          status: 'Práctica AWS',
+          status: 'En curso',
           description:
-            'Proyecto académico serverless desplegado en AWS con 7 funciones Lambda (autenticación Cognito, CRUD de noticias, URLs prefirmadas y suscripciones), hosting estático en S3 y despliegue mediante AWS CodeBuild.',
-          stack: ['AWS Lambda', 'Amazon S3', 'Cognito', 'CodeBuild', 'JavaScript'],
+            'Proyecto académico de aprendizaje de AWS integrando S3, DynamoDB, Lambda, CloudFront, CloudWatch, Cognito y Bedrock, con API Gateway y CI/CD pendientes por implementar.',
+          stack: ['AWS Lambda', 'S3', 'DynamoDB', 'CloudFront', 'Cognito', 'Bedrock'],
           repoUrl: 'https://github.com/isYeibby/gaceta-universitaria',
         },
         {
@@ -125,11 +125,11 @@ export const translations = {
           id: 'andromeda',
           title: 'ANDRÓMEDA//OS',
           category: 'fullstack',
-          categoryLabel: 'Full-Stack',
+          categoryLabel: 'Experimental',
           year: '2026',
-          status: 'Showcase',
+          status: 'Archivado',
           description:
-            'Plataforma web de visualización de métricas musicales desarrollada para showcase universitario, integrando frontend en React, servidor Express, consumo de la API de Spotify y despliegue con Docker Compose.',
+            'Dashboard experimental conectado a la API de Spotify para visualizar canciones y artistas más escuchados (React, Express y Docker Compose). Actualmente archivado por limitaciones de la API de Spotify.',
           stack: ['React', 'Express', 'Spotify API', 'Docker Compose'],
           repoUrl: 'https://github.com/isYeibby/Andromeda',
         },
@@ -141,20 +141,20 @@ export const translations = {
           year: '2026',
           status: 'Web App',
           description:
-            'Aplicación web con diseño Material Design 3 para explorar, analizar y exportar bibliotecas públicas de Steam mediante backend desacoplado en FastAPI y consumo de Steam API.',
+            'Aplicación web con FastAPI y Steam API para consultar perfiles públicos: juegos ordenados por más jugado, categorías frecuentes, recomendaciones similares, búsqueda de amigos por UID y favoritos.',
           stack: ['Python', 'FastAPI', 'JavaScript', 'Steam API'],
           repoUrl: 'https://github.com/isYeibby/steam_tool',
         },
         {
           id: 'ceres-spicy',
-          title: 'Ceres & SpicyApp',
+          title: 'SpicyApp & Ceres',
           category: 'mobile',
-          categoryLabel: 'Móvil & Arquitectura',
+          categoryLabel: 'Móvil & Prototipo',
           year: '2025 — 2026',
-          status: 'Móvil',
+          status: 'Prototipo',
           description:
-            'Aplicación móvil nativa en Kotlin para gestión de recetario y planificación alimentaria, evolucionada en documentación bilingüe hacia una arquitectura multiplataforma con React Native (Expo), TypeScript y Supabase.',
-          stack: ['Kotlin', 'Android', 'React Native', 'Supabase', 'TypeScript'],
+            'Prototipo académico en Kotlin/Android para recetas y lista de compras semanal usando Firebase (funcionamiento offline + sincronización online), base de datos local y notificaciones push.',
+          stack: ['Kotlin', 'Android', 'Firebase', 'Offline Sync', 'Push'],
           repoUrl: 'https://github.com/isYeibby/SpicyApp',
         },
         {
@@ -347,14 +347,14 @@ export const translations = {
       items: [
         {
           id: 'gaceta-aws',
-          title: 'Gaceta Universitaria Serverless',
+          title: 'Gaceta Universitaria (AWS)',
           category: 'infra',
-          categoryLabel: 'Cloud & CI/CD',
+          categoryLabel: 'Cloud Learning',
           year: '2026',
-          status: 'AWS Coursework',
+          status: 'In Progress',
           description:
-            'Academic serverless platform built on AWS with 7 Lambda functions (Cognito auth, news CRUD, pre-signed URLs, subscriptions), S3 static hosting, and automated deployment via AWS CodeBuild.',
-          stack: ['AWS Lambda', 'Amazon S3', 'Cognito', 'CodeBuild', 'JavaScript'],
+            'Academic AWS learning project connecting S3, DynamoDB, Lambda, CloudFront, CloudWatch, Cognito, and Bedrock, with API Gateway and CI/CD planned next.',
+          stack: ['AWS Lambda', 'S3', 'DynamoDB', 'CloudFront', 'Cognito', 'Bedrock'],
           repoUrl: 'https://github.com/isYeibby/gaceta-universitaria',
         },
         {
@@ -383,11 +383,11 @@ export const translations = {
           id: 'andromeda',
           title: 'ANDRÓMEDA//OS',
           category: 'fullstack',
-          categoryLabel: 'Full-Stack',
+          categoryLabel: 'Experimental',
           year: '2026',
-          status: 'Showcase',
+          status: 'Archived',
           description:
-            'Music metrics visualization platform built for a university showcase, combining a React frontend, Express backend, Spotify API integration, and Docker Compose orchestration.',
+            'Experimental dashboard connected to the Spotify API to visualize top tracks and artists (React, Express, Docker Compose). Currently archived due to Spotify API restrictions.',
           stack: ['React', 'Express', 'Spotify API', 'Docker Compose'],
           repoUrl: 'https://github.com/isYeibby/Andromeda',
         },
@@ -399,20 +399,20 @@ export const translations = {
           year: '2026',
           status: 'Web App',
           description:
-            'Material Design 3 web application to inspect and export public Steam game libraries, powered by a decoupled Python FastAPI backend and the Steam Web API.',
+            'Web app built with Python FastAPI and the Steam Web API to inspect public profiles: most-played games, top categories, similar game recommendations, friend lookup by Steam UID, and favorites.',
           stack: ['Python', 'FastAPI', 'JavaScript', 'Steam API'],
           repoUrl: 'https://github.com/isYeibby/steam_tool',
         },
         {
           id: 'ceres-spicy',
-          title: 'Ceres & SpicyApp',
+          title: 'SpicyApp & Ceres',
           category: 'mobile',
-          categoryLabel: 'Mobile & Architecture',
+          categoryLabel: 'Mobile Prototype',
           year: '2025 — 2026',
-          status: 'Mobile',
+          status: 'Prototype',
           description:
-            'Native Kotlin Android app for recipe and meal planning, evolved through bilingual technical specifications toward a cross-platform architecture with React Native (Expo), TypeScript, and Supabase.',
-          stack: ['Kotlin', 'Android', 'React Native', 'Supabase', 'TypeScript'],
+            'Academic Kotlin/Android prototype for recipes and weekly grocery lists using Firebase (offline support + online sync), local database, and Firebase push notifications.',
+          stack: ['Kotlin', 'Android', 'Firebase', 'Offline Sync', 'Push'],
           repoUrl: 'https://github.com/isYeibby/SpicyApp',
         },
         {

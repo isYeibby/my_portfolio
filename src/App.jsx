@@ -8,26 +8,41 @@ import { Contact } from './sections/Contact';
 import { LanguageProvider } from './context/LanguageContext';
 import { useLanguage } from './context/useLanguage';
 
+const VALID_THEMES = ['light', 'dark-blue', 'dark-plum'];
+
+function getInitialTheme() {
+  try {
+    const saved = window.localStorage.getItem('yeibby-theme');
+    if (saved && VALID_THEMES.includes(saved)) return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'light';
+}
+
 function AppContent() {
-  const [isDark, setIsDark] = useState(true);
+  const [theme, setTheme] = useState(getInitialTheme);
   const { content } = useLanguage();
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
-  }, [isDark]);
-
-  const toggleTheme = () => setIsDark((prev) => !prev);
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem('yeibby-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-transparent text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-accent focus:bg-surface focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-foreground"
       >
         {content.nav.skipToContent}
       </a>
 
-      <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+      <Navbar theme={theme} setTheme={setTheme} />
 
       <main id="main-content">
         <Hero />
@@ -37,9 +52,9 @@ function AppContent() {
         <Contact />
       </main>
 
-      <footer className="border-t border-border">
+      <footer className="border-t border-border bg-surface/90">
         <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 px-6 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p>
+          <p className="font-medium text-foreground">
             &copy; {new Date().getFullYear()} {content.footer.rights}
           </p>
           <p className="font-mono">{content.footer.note}</p>

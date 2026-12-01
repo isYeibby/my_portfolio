@@ -4,6 +4,12 @@ import { Section } from '../components/ui/Section';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useLanguage } from '../context/useLanguage';
 
+const CATEGORY_BORDER = {
+  infra: 'border-t-accent',
+  fullstack: 'border-t-violet',
+  mobile: 'border-t-crimson',
+};
+
 export function Projects() {
   const { content } = useLanguage();
   const { projects } = content;
@@ -26,7 +32,7 @@ export function Projects() {
         <div
           role="tablist"
           aria-label={projects.title}
-          className="mb-10 inline-flex shrink-0 flex-wrap gap-1 rounded-lg border border-border bg-surface p-1 self-start lg:flex-nowrap lg:self-auto"
+          className="mb-10 inline-flex shrink-0 flex-wrap gap-1 border border-border bg-surface p-1 self-start lg:flex-nowrap lg:self-auto"
         >
           {projects.filters.map((filter) => {
             const isActive = activeFilter === filter.id;
@@ -39,8 +45,8 @@ export function Projects() {
                 onClick={() => setActiveFilter(filter.id)}
                 className={
                   isActive
-                    ? 'whitespace-nowrap rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background transition-colors'
-                    : 'whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground'
+                    ? 'whitespace-nowrap bg-accent px-3 py-1.5 font-mono text-xs font-medium text-accent-foreground transition-colors'
+                    : 'whitespace-nowrap px-3 py-1.5 font-mono text-xs font-medium text-muted-foreground transition-colors hover:text-foreground'
                 }
               >
                 {filter.label}
@@ -53,7 +59,7 @@ export function Projects() {
       {visibleProjects.length === 0 ? (
         <div
           role="status"
-          className="rounded-xl border border-border bg-surface p-12 text-center text-sm text-muted-foreground"
+          className="border border-border bg-surface p-12 text-center text-sm text-muted-foreground"
         >
           {projects.emptyState}
         </div>
@@ -62,18 +68,20 @@ export function Projects() {
           {visibleProjects.map((project) => (
             <article
               key={project.id}
-              className="group flex flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-foreground/30"
+              className={`group flex flex-col border border-border border-t-2 bg-surface p-6 transition-colors hover:border-accent/60 ${
+                CATEGORY_BORDER[project.category] || 'border-t-accent'
+              }`}
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                   {project.categoryLabel} · {project.year}
                 </span>
-                <span className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-[11px] text-foreground">
+                <span className="border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-foreground">
                   {project.status}
                 </span>
               </div>
 
-              <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-foreground">
+              <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-foreground">
                 {project.title}
               </h3>
 
@@ -85,7 +93,7 @@ export function Projects() {
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                    className="border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
                   >
                     {tech}
                   </li>
@@ -98,7 +106,7 @@ export function Projects() {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground transition-opacity hover:opacity-75"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent transition-colors hover:text-crimson"
                   >
                     <FolderGit2 size={14} aria-hidden="true" />
                     <span>{projects.codeLabel}</span>

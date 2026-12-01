@@ -3,26 +3,53 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 98%;        /* #FAFAFA alabaster */
-    --surface: 0 0% 100%;          /* #FFFFFF clean card */
-    --foreground: 240 6% 9%;       /* #161618 charcoal ink */
-    --muted: 240 5% 94%;           /* #EFEFF1 subtle surface */
-    --muted-foreground: 240 4% 40%;/* #62626A readable slate */
-    --border: 240 6% 88%;          /* #DFDFE3 hairline */
-    --accent: 221 83% 48%;         /* #1D5FD6 restrained cobalt */
+  /* Modo Claro Base — Catppuccin Latte (#EFF1F5) */
+  :root,
+  :root[data-theme="light"] {
+    --background: 220 23% 95%;      /* #EFF1F5 Base */
+    --surface: 220 22% 98%;         /* #F8F9FB Panel limpio diurno */
+    --crust: 220 21% 89%;           /* #DCE0E8 Crust */
+    --foreground: 233 23% 15%;      /* #1E2030 Ink AAA */
+    --muted: 223 16% 91%;           /* #E4E7EE Chip/Hover */
+    --muted-foreground: 234 16% 35%;/* #4C4F69 Latte Text (~7.1:1) */
+    --border: 222 18% 83%;          /* #CBD0DC Hairline 1px */
+    --accent: 220 91% 54%;          /* #1E66F5 Latte Blue */
     --accent-foreground: 0 0% 100%;
+    --crimson: 347 87% 44%;         /* #D20F39 Latte Red */
+    --violet: 266 85% 58%;          /* #8839EF Latte Mauve */
+    --frieren: 109 58% 40%;         /* #40A02B Latte Green */
   }
 
-  .dark {
-    --background: 240 6% 4%;       /* #0A0A0B deep obsidian */
-    --surface: 240 5% 7%;          /* #111113 elevated panel */
-    --foreground: 240 5% 96%;      /* #F4F4F5 crisp off-white */
-    --muted: 240 4% 13%;           /* #202024 subtle chip bg */
-    --muted-foreground: 240 5% 65%;/* #A1A1AA zinc muted */
-    --border: 240 4% 16%;          /* #27272A clean hairline */
-    --accent: 213 94% 68%;         /* #60A5FA clean steel-blue */
-    --accent-foreground: 240 6% 6%;
+  /* Modo Oscuro Diurno A — Slate-Indigo (#262B3D, sin negro puro) */
+  :root[data-theme="dark-blue"] {
+    --background: 227 23% 19%;      /* #262B3D Base */
+    --surface: 228 23% 25%;         /* #30364D Superficie elevada */
+    --crust: 227 24% 16%;           /* #1F2433 Sub-superficie */
+    --foreground: 226 100% 95%;     /* #E6ECFF Texto principal (>11:1) */
+    --muted: 227 22% 29%;           /* #39405B Hover/Chip */
+    --muted-foreground: 226 36% 75%;/* #A8B3D6 Texto secundario */
+    --border: 227 22% 35%;          /* #454D6B Hairline táctico 1px */
+    --accent: 221 89% 72%;          /* #7AA2F7 Azul eléctrico */
+    --accent-foreground: 227 28% 14%;
+    --crimson: 349 89% 72%;         /* #F7768E Rojo-rosa */
+    --violet: 261 85% 79%;          /* #BB9AF7 Violeta */
+    --frieren: 171 77% 64%;         /* #5EEAD4 Atmósfera Frieren */
+  }
+
+  /* Modo Oscuro Diurno B — Crimson-Plum (#291F30, sin negro puro) */
+  :root[data-theme="dark-plum"] {
+    --background: 275 22% 15%;      /* #291F30 Base */
+    --surface: 275 22% 20%;         /* #35283E Superficie elevada */
+    --crust: 275 23% 12%;           /* #211827 Sub-superficie */
+    --foreground: 275 43% 95%;      /* #F3ECF8 Texto principal (>11:1) */
+    --muted: 275 20% 25%;           /* #42334D Hover/Chip */
+    --muted-foreground: 275 23% 75%;/* #C3B2CF Texto secundario */
+    --border: 276 20% 29%;          /* #4D3B59 Hairline táctico 1px */
+    --accent: 344 89% 60%;          /* #F43F6E Carmesí vibrante */
+    --accent-foreground: 0 0% 100%;
+    --crimson: 340 82% 76%;         /* #F48FB1 Rosa neón suave */
+    --violet: 270 95% 75%;          /* #C084FC Morado luminoso */
+    --frieren: 156 72% 67%;         /* #6EE7B7 Atmósfera Frieren */
   }
 
   html {
@@ -30,11 +57,23 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-foreground selection:text-background;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-accent selection:text-accent-foreground;
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.22) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: top center;
   }
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer utilities {
+  /* Panel táctico-industrial limpio (Arknights / Endfield) */
+  .tactical-panel {
+    @apply relative border border-border bg-surface;
   }
 }
 

@@ -34,22 +34,22 @@ export const translations = {
       items: [
         {
           period: 'Jul — Ago 2026',
-          role: 'Estancia Profesional II · Desarrollo y Despliegue en Producción',
+          role: 'Estancia Profesional II · Desarrollo y Despliegue de Chatbot',
           org: 'ICAPET Unidad 189 — Miahuatlán, Oaxaca',
-          badge: 'Producción',
+          badge: 'Estancia II',
           summary:
-            'Desarrollo y puesta en producción de un chatbot 24/7 vía WhatsApp para automatizar inscripciones y recepción de expedientes (INE, CURP y comprobantes) bajo arquitectura Cloud-to-Local sincronizada a equipos Windows de oficina.',
+            'Desarrollo y despliegue de un chatbot en WhatsApp sobre un equipo de la institución para atención automatizada durante el horario laboral, reduciendo respuestas manuales repetitivas y el armado manual de expedientes.',
           highlights: [
-            'Implementación con Node.js, BuilderBot (Baileys) y máquina de estados para inscripciones individuales y grupales.',
-            'Integración y publicación en producción de Google Drive API (OAuth 2.0) para garantizar persistencia continua de tokens.',
-            'Documentación técnica completa de despliegue, resolución de incidencias y operación.',
+            'Implementación con Node.js, BuilderBot (Baileys) y máquina de estados para recopilar documentos (INE, CURP y comprobantes).',
+            'Integración y publicación de Google Drive API (OAuth 2.0) para organizar carpetas automáticamente y mantener continuidad de sesión.',
+            'Documentación técnica de despliegue, resolución de incidencias y operación para el área administrativa.',
           ],
         },
         {
           period: 'Jul — Ago 2025',
           role: 'Estancia Interna · Desarrollador Frontend',
           org: 'Universidad de la Sierra Sur (UNSIS) — Proyecto DATA-UNSIS',
-          badge: 'Estancia',
+          badge: 'Estancia I',
           summary:
             'Construcción de módulos frontend dinámicos para la plataforma institucional DATA-UNSIS, enfocados en control de acceso seguro y consumo estructurado de servicios.',
           highlights: [
@@ -59,15 +59,15 @@ export const translations = {
           ],
         },
         {
-          period: 'En curso',
-          role: 'Licenciatura en Informática · Anteproyecto de Tesis en Ciberseguridad',
+          period: '9no Semestre · Egreso Jun–Jul 2027',
+          role: 'Licenciatura en Informática',
           org: 'Universidad de la Sierra Sur (UNSIS)',
           badge: 'Formación',
           summary:
-            'Plan de bastionado para la infraestructura de red universitaria: inventario de activos, diagnóstico no intrusivo, evaluación contra perfiles CIS Controls con Wazuh y validación en laboratorio piloto.',
+            'Formación universitaria enfocada en administración de sistemas Linux, redes, contenedores, bases de datos e ingeniería de software, complementada con prácticas de nube y seguridad defensiva.',
           highlights: [
-            'Diseño de entorno piloto con máquinas virtuales, GNS3/EVE-NG y soluciones open source (VyOS / OPNsense).',
-            'Enfoque práctico en administración de servidores Linux, redes, seguridad defensiva y arquitectura de software.',
+            'Desarrollo de prácticas de infraestructura (Linux, Docker/Podman, pfSense, RAID, Windows Server GPO) y propuesta académica de bastionado de red (CIS Controls / Wazuh).',
+            'En proceso de especialización técnica, servicio social y preparación de inglés rumbo a certificación TOEFL.',
           ],
         },
       ],
@@ -93,9 +93,9 @@ export const translations = {
           category: 'infra',
           categoryLabel: 'Cloud & CI/CD',
           year: '2026',
-          status: 'AWS',
+          status: 'Práctica AWS',
           description:
-            'Plataforma universitaria desplegada en AWS con 7 funciones Lambda (autenticación Cognito, CRUD de noticias, URLs prefirmadas y suscripciones), hosting estático en S3 y pipelines CI/CD mediante AWS CodeBuild.',
+            'Proyecto académico serverless desplegado en AWS con 7 funciones Lambda (autenticación Cognito, CRUD de noticias, URLs prefirmadas y suscripciones), hosting estático en S3 y despliegue mediante AWS CodeBuild.',
           stack: ['AWS Lambda', 'Amazon S3', 'Cognito', 'CodeBuild', 'JavaScript'],
           repoUrl: 'https://github.com/isYeibby/gaceta-universitaria',
         },
@@ -105,9 +105,9 @@ export const translations = {
           category: 'infra',
           categoryLabel: 'Automatización',
           year: '2026',
-          status: 'Producción',
+          status: 'Estancia II',
           description:
-            'Asistente virtual 24/7 en WhatsApp desplegado para ICAPET Unidad 189. Recolecta documentos paso a paso, responde preguntas frecuentes y organiza expedientes automáticamente en Google Drive sincronizados localmente.',
+            'Asistente virtual en WhatsApp desplegado en equipo local de ICAPET Unidad 189 para atención en horario laboral. Guía la entrega de documentos y organiza expedientes automáticamente en Google Drive.',
           stack: ['Node.js', 'BuilderBot', 'Baileys', 'Google Drive API', 'OAuth 2.0'],
         },
         {
@@ -292,22 +292,22 @@ export const translations = {
       items: [
         {
           period: 'Jul — Aug 2026',
-          role: 'Professional Internship II · Production Development & Deployment',
+          role: 'Professional Internship II · Chatbot Development & Deployment',
           org: 'ICAPET Unit 189 — Miahuatlán, Oaxaca',
-          badge: 'Production',
+          badge: 'Internship II',
           summary:
-            'Built and deployed a 24/7 WhatsApp enrollment chatbot into production to automate document collection (ID, CURP, payment receipts) using a Cloud-to-Local architecture synced to office Windows workstations.',
+            'Built and deployed a WhatsApp enrollment chatbot on an institution workstation operating during office hours, reducing repetitive manual replies and eliminating manual dossier creation.',
           highlights: [
-            'Engineered with Node.js, BuilderBot (Baileys), and a state machine supporting individual and group enrollments.',
-            'Configured and published Google Drive API (OAuth 2.0) in production for uninterrupted token persistence.',
-            'Authored full deployment, troubleshooting, and operational handover documentation.',
+            'Engineered with Node.js, BuilderBot (Baileys), and a state machine to collect documents (ID, CURP, payment receipts).',
+            'Configured and published Google Drive API (OAuth 2.0) to automatically organize folders and maintain uninterrupted session tokens.',
+            'Authored technical deployment, troubleshooting, and operational handover documentation.',
           ],
         },
         {
           period: 'Jul — Aug 2025',
           role: 'Internal Internship · Frontend Developer',
           org: 'Universidad de la Sierra Sur (UNSIS) — DATA-UNSIS Project',
-          badge: 'Internship',
+          badge: 'Internship I',
           summary:
             'Built dynamic frontend modules for the institutional DATA-UNSIS platform focused on secure access control and structured API integration.',
           highlights: [
@@ -317,15 +317,15 @@ export const translations = {
           ],
         },
         {
-          period: 'Ongoing',
-          role: 'B.S. in Computer Science · Cybersecurity Thesis Proposal',
+          period: '9th Semester · Expected Jun–Jul 2027',
+          role: 'B.S. in Computer Science',
           org: 'Universidad de la Sierra Sur (UNSIS)',
           badge: 'Education',
           summary:
-            'Network infrastructure hardening plan for UNSIS: asset inventory, non-intrusive assessment, CIS Controls auditing with Wazuh, and before/after validation in a replicated pilot lab.',
+            'Undergraduate studies focused on Linux systems administration, networking, containers, databases, and software engineering, complemented by cloud and defensive security coursework.',
           highlights: [
-            'Pilot lab architecture using virtual machines, GNS3/EVE-NG, and open-source routing/firewalls (VyOS / OPNsense).',
-            'Hands-on focus across Linux server administration, networking, defensive security, and software engineering.',
+            'Hands-on infrastructure coursework (Linux, Docker/Podman, pfSense, RAID, Windows Server GPO) and an academic network-hardening proposal (CIS Controls / Wazuh).',
+            'Currently completing social service, exploring technical specialization tracks, and preparing English for TOEFL certification.',
           ],
         },
       ],
@@ -351,9 +351,9 @@ export const translations = {
           category: 'infra',
           categoryLabel: 'Cloud & CI/CD',
           year: '2026',
-          status: 'AWS',
+          status: 'AWS Coursework',
           description:
-            'University publishing platform built on AWS with 7 Lambda functions (Cognito auth, news CRUD, pre-signed URLs, subscriptions), S3 static hosting, and automated CI/CD pipelines via AWS CodeBuild.',
+            'Academic serverless platform built on AWS with 7 Lambda functions (Cognito auth, news CRUD, pre-signed URLs, subscriptions), S3 static hosting, and automated deployment via AWS CodeBuild.',
           stack: ['AWS Lambda', 'Amazon S3', 'Cognito', 'CodeBuild', 'JavaScript'],
           repoUrl: 'https://github.com/isYeibby/gaceta-universitaria',
         },
@@ -363,9 +363,9 @@ export const translations = {
           category: 'infra',
           categoryLabel: 'Automation',
           year: '2026',
-          status: 'Production',
+          status: 'Internship II',
           description:
-            '24/7 WhatsApp assistant deployed for ICAPET Unit 189. Guides applicants step-by-step, answers FAQs, and organizes enrollment folders automatically in Google Drive with local sync.',
+            'WhatsApp assistant deployed on an office workstation at ICAPET Unit 189 for business-hours support. Guides applicants step-by-step and automatically organizes enrollment folders in Google Drive.',
           stack: ['Node.js', 'BuilderBot', 'Baileys', 'Google Drive API', 'OAuth 2.0'],
         },
         {

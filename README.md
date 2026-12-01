@@ -1,16 +1,37 @@
-# React + Vite
+# Portafolio Web — Yhosmar Beltrán (`Yeibby`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio web personal para presentar mi experiencia, prácticas técnicas y repositorios públicos de forma visual.
 
-Currently, two official plugins are available:
+**Demo en vivo:** https://isyeibby.github.io/my_portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Características
 
-## React Compiler
+- **Bilingüe (ES / EN):** cambio de idioma instantáneo desde la barra superior.
+- **Sistema de 3 temas diurnos y oscuros:**
+  - **Latte** (`#EFF1F5`) — modo claro base (Catppuccin Latte).
+  - **Slate** (`#262B3D`) — modo oscuro legible de día con base azul.
+  - **Plum** (`#291F30`) — modo oscuro legible de día con base rojo-morado.
+- **Filtro interactivo de proyectos** por categoría (`Cloud & Infra`, `Full-Stack`, `Móvil & UI`).
+- **Accesible y responsivo:** navegación por teclado, contraste AA/AAA y soporte `prefers-reduced-motion`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+- React 19 + Vite
+- Tailwind CSS
+- Lucide React & React Icons
+- Despliegue en GitHub Pages (`gh-pages`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Desarrollo local
+
+```bash
+npm install
+npm run dev
+```
+
+## Compilación y despliegue
+
+```bash
+npm run lint
+npm run build
+npm run deploy
+```
